@@ -1,49 +1,514 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jarsila Paul Web Solutions</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jarsila Portfolio</title>
 
-<meta name="description" content="Professional Full Stack Developer Portfolio">
-<meta name="author" content="Jarsila Paul">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&family=Audiowide&display=swap" rel="stylesheet">
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
-body{background:#0f172a;color:white;scroll-behavior:smooth;}
-a{text-decoration:none;color:inherit}
+  <style>
+    :root{
+      --neon-green: #39ff14;
+      --soft-white: #f5f5f5;
+      --cyan: #00ffff;
+      --magenta: #ff00ff;
+      --whatsapp-green: #25D366;
+      --overlay: rgba(0,0,0,0.6);
+    }
 
-/* NAVIGATION */
-nav{
-  position:fixed;
-  top:0;
-  width:100%;
-  background:#38bdf8;
-  padding:15px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  z-index:1000;
-}
-nav a{color:white;margin:0 10px;font-weight:bold;}
-nav a:hover{color:#facc15;}
+    /* Basic reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      color:var(--soft-white);
+      background:#000;
+      scroll-behavior:smooth;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
 
-/* SECTIONS */
-section{
-  padding:100px 20px;
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-}
-#hero{background:#1e3a8a;}
-#about{background:#1e293b;}
-#services{background:#111827;}
-#projects{background:#1e293b;}
-#contact{background:#111827;}
+    /* Sticky Navigation */
+    header {
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      height:64px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 24px;
+      z-index:1100;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.15));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:var(--soft-white);
+    }
+    .brand .logo {
+      width:40px;
+      height:40px;
+      border-radius:8px;
+      background: linear-gradient(135deg,var(--neon-green),var(--cyan));
+      box-shadow: 0 0 12px var(--neon-green);
+      display:inline-block;
+    }
+    .brand h4 {
+      margin:0;
+      font-family:'Orbitron',sans-serif;
+      font-size:18px;
+      color:var(--neon-green);
+      text-shadow: 0 0 8px var(--neon-green);
+    }
 
+    nav {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    nav a {
+      color:var(--soft-white);
+      text-decoration:none;
+      padding:8px 12px;
+      border-radius:8px;
+      font-weight:600;
+      transition: all .18s ease;
+      font-family:'Poppins',sans-serif;
+      letter-spacing:0.4px;
+    }
+    nav a:hover {
+      color:var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      transform: translateY(-2px);
+    }
+    nav a.active {
+      color:var(--neon-green);
+      box-shadow: 0 0 14px var(--neon-green);
+      text-shadow: 0 0 8px var(--neon-green);
+    }
+
+    /* Background slideshow layers */
+    .bg-slide {
+      position:fixed;
+      top:0; left:0; right:0; bottom:0;
+      background-size:cover;
+      background-position:center;
+      transition: opacity 2s ease-in-out;
+      z-index:-2;
+      will-change: transform, opacity;
+    }
+    .bg-slide.next {
+      opacity:0;
+      z-index:-1;
+    }
+
+    /* Overlay */
+    body::before {
+      content:"";
+      position:fixed;
+      inset:0;
+      background:var(--overlay);
+      z-index:-1;
+      transition:opacity 1s ease-in-out;
+    }
+
+    /* Zoom + Pan animations */
+    @keyframes zoomPanLeft { 0%{transform:scale(1) translate(0,0)} 100%{transform:scale(1.1) translate(-30px,0)} }
+    @keyframes zoomPanRight{ 0%{transform:scale(1) translate(0,0)} 100%{transform:scale(1.1) translate(30px,0)} }
+    @keyframes zoomPanUp   { 0%{transform:scale(1) translate(0,0)} 100%{transform:scale(1.1) translate(0,-30px)} }
+    @keyframes zoomPanDown { 0%{transform:scale(1) translate(0,0)} 100%{transform:scale(1.1) translate(0,30px)} }
+
+    /* Headings and text styles */
+    h1,h2{
+      margin:0 0 12px 0;
+      font-family:'Orbitron',sans-serif;
+      color:var(--neon-green);
+      text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+    }
+    p.lead{
+      margin:0 0 18px 0;
+      color:var(--soft-white);
+      opacity:0.95;
+      font-size:18px;
+    }
+
+    /* Sections */
+    main { position:relative; z-index:10; }
+    section {
+      padding:110px 20px 80px;
+      max-width:1100px;
+      margin:0 auto;
+      text-align:center;
+    }
+
+    /* Hero */
+    #home {
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      padding-top:120px;
+    }
+    .cta-row { margin-top:8px; display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+
+    /* Buttons */
+    .contact-btn {
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 20px;
+      border-radius:30px;
+      text-decoration:none;
+      color:#fff;
+      font-family:'Audiowide',cursive;
+      font-size:15px;
+      transition:all .22s ease;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .email-btn { background:var(--magenta); box-shadow:0 0 12px var(--magenta); }
+    .email-btn:hover { background:var(--cyan); box-shadow:0 0 18px var(--cyan); color:#000; }
+    .whatsapp-btn { background:var(--whatsapp-green); box-shadow:0 0 12px var(--whatsapp-green); }
+    .whatsapp-btn:hover { transform:translateY(-3px); box-shadow:0 0 20px var(--whatsapp-green); }
+    .tiktok-btn { background:#111; box-shadow:0 0 12px #ff0050; }
+    .tiktok-btn:hover { box-shadow:0 0 20px #ff0050; transform:translateY(-3px); }
+
+    /* Simple content layout for About/Projects/Services */
+    .two-col {
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:20px;
+      align-items:center;
+      margin-top:24px;
+    }
+    @media(min-width:880px){
+      .two-col{ grid-template-columns: 1fr 1fr; text-align:left; }
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px;
+      border-radius:12px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Project grid */
+    .projects-grid {
+      display:grid;
+      grid-template-columns: repeat(1,1fr);
+      gap:18px;
+      margin-top:18px;
+    }
+    @media(min-width:720px){ .projects-grid{ grid-template-columns: repeat(2,1fr); } }
+    @media(min-width:1100px){ .projects-grid{ grid-template-columns: repeat(3,1fr); } }
+    .project-card {
+      padding:14px;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      transition: transform .25s ease, box-shadow .25s ease;
+      cursor:pointer;
+    }
+    .project-card:hover { transform:translateY(-8px); box-shadow:0 12px 40px rgba(0,0,0,0.6); }
+
+    /* Contact form (non-functional placeholder) */
+    .contact-grid { display:grid; gap:12px; margin-top:18px; }
+    .contact-grid input, .contact-grid textarea {
+      width:100%;
+      padding:12px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.06);
+      background:rgba(255,255,255,0.02);
+      color:var(--soft-white);
+      resize:vertical;
+    }
+    .contact-grid button {
+      padding:12px 18px;
+      border-radius:10px;
+      border:none;
+      background:var(--cyan);
+      color:#000;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 0 12px var(--cyan);
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-whatsapp {
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      background:var(--whatsapp-green);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 0 18px var(--whatsapp-green);
+      transition:transform .18s ease, box-shadow .18s ease;
+      z-index:1200;
+    }
+    .floating-whatsapp:hover { transform:scale(1.08); box-shadow:0 0 28px var(--whatsapp-green); }
+    .floating-whatsapp img { width:32px; height:32px; display:block; }
+
+    /* Footer */
+    footer {
+      padding:28px 20px;
+      text-align:center;
+      color:rgba(245,245,245,0.7);
+      border-top:1px solid rgba(255,255,255,0.03);
+      margin-top:40px;
+    }
+
+    /* Small helpers */
+    .muted { color:rgba(245,245,245,0.75); }
+    .icon { vertical-align:middle; margin-right:8px; }
+
+    /* Ensure content sits above header on anchor jump */
+    :target { scroll-margin-top:90px; }
+  </style>
+</head>
+<body>
+
+  <!-- Background slides (created by JS) -->
+  <!-- Header / Navigation -->
+  <header>
+    <a class="brand" href="#home">
+      <span class="logo" aria-hidden="true"></span>
+      <h4>Jarsila Paul</h4>
+    </a>
+
+    <nav>
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" aria-label="Home">
+      <h1>Welcome to Jarsila’s Portfolio</h1>
+      <p class="lead">Parade trainer & Scout leader of Escape to Adventure Scouts Uganda · Web Developer · Community Leader</p>
+
+      <div class="cta-row">
+        <a class="contact-btn email-btn" href="mailto:jarsilapaul@gmail.com" target="_blank" rel="noopener">
+          <span class="icon">📧</span> Email Me
+        </a>
+
+        <a class="contact-btn whatsapp-btn" href="https://wa.me/254758741655" target="_blank" rel="noopener">
+          <img src="images/whatsapp.png" alt="WhatsApp" style="width:20px;height:20px;display:inline-block"> WhatsApp Me
+        </a>
+
+        <a class="contact-btn tiktok-btn" href="https://www.tiktok.com/@sda_rover_scout" target="_blank" rel="noopener">
+          <span class="icon">🎵</span> TikTok
+        </a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-label="About">
+      <h2>About</h2>
+      <div class="two-col">
+        <div class="card">
+          <p><strong>Jarsila Paul</strong> — Parade trainer & scout trainer at Escape to Adventure Scouts Uganda. I build websites, organize community events, and create digital tools for learning and scouting activities.</p>
+          <ul class="muted">
+            <li>Location: Kevina Road, Nsambya, Kampala District</li>
+            <li>Skills: HTML, CSS, JavaScript, UI design, event coordination</li>
+            <li>Contact: jarsilapaul@gmail.com · +254 758 741 655</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="muted">Highlights</h3>
+          <p class="muted">Led community projects, built scout event sites, created educational web tools and interactive demos for youth programs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" aria-label="Projects">
+      <h2>Projects</h2>
+      <p class="muted">Featured works and experiments</p>
+
+      <div class="projects-grid">
+        <div class="project-card card">
+          <h4>JENT Scouts Uganda Website</h4>
+          <p class="muted">Community site for events, registration, and resources.</p>
+        </div>
+
+        <div class="project-card card">
+          <h4>Lyrics Finder App</h4>
+          <p class="muted">A small utility to search and display song lyrics.</p>
+        </div>
+
+        <div class="project-card card">
+          <h4>Scout Bike Adventure Game</h4>
+          <p class="muted">A playful web game used for troop engagement and training.</p>
+        </div>
+
+        <div class="project-card card">
+          <h4>Portfolio System with Auth</h4>
+          <p class="muted">A secure portfolio with authentication and admin tools.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" aria-label="Services">
+      <h2>Services</h2>
+      <div class="two-col">
+        <div class="card">
+          <h4>Web Design & Development</h4>
+          <p class="muted">Responsive sites, landing pages, and small web apps.</p>
+        </div>
+        <div class="card">
+          <h4>Event Organization</h4>
+          <p class="muted">Troop logistics, community outreach, and program planning.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-label="Contact">
+      <h2>Contact</h2>
+      <p class="muted">Reach out via email, WhatsApp, or TikTok. I typically respond within a day.</p>
+
+      <div style="max-width:720px;margin:18px auto;text-align:left;">
+        <div class="card">
+          <h4>Direct Contact</h4>
+          <p class="muted">Email: <a href="mailto:jarsilapaul@gmail.com" style="color:var(--cyan);text-decoration:none">jarsilapaul@gmail.com</a></p>
+          <p class="muted">WhatsApp: <a href="https://wa.me/254758741655" style="color:var(--whatsapp-green);text-decoration:none" target="_blank" rel="noopener">+254 758 741 655</a></p>
+          <p class="muted">TikTok: <a href="https://www.tiktok.com/@sda_rover_scout" style="color:#ff0050;text-decoration:none" target="_blank" rel="noopener">@sda_rover_scout</a></p>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <h4>Send a quick message</h4>
+          <form class="contact-grid" onsubmit="return false;">
+            <input type="text" placeholder="Your name" aria-label="Your name" />
+            <input type="email" placeholder="Your email" aria-label="Your email" />
+            <textarea rows="5" placeholder="Message" aria-label="Message"></textarea>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" onclick="window.location.href='mailto:jarsilapaul@gmail.com'">Email Me</button>
+              <button type="button" onclick="window.open('https://wa.me/254758741655','_blank')">WhatsApp</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Jarsila Paul · Escape to Adventure Scouts Uganda
+    </footer>
+  </main>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="floating-whatsapp" href="https://wa.me/254758741655" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <img src="images/whatsapp.png" alt="WhatsApp">
+  </a>
+
+  <!-- Background Slideshow + Navigation Active Link Script -->
+  <script>
+    // Update footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navigation active link handling
+    const navLinks = document.querySelectorAll('nav a');
+    function setActiveLink() {
+      const offset = 120;
+      const sections = Array.from(document.querySelectorAll('main section'));
+      let currentId = 'home';
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top - offset <= 0) currentId = sec.id;
+      }
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + currentId));
+    }
+    window.addEventListener('scroll', setActiveLink, { passive: true });
+    window.addEventListener('load', setActiveLink);
+
+    // Smoothly close mobile nav if you add one later (placeholder)
+    navLinks.forEach(a => a.addEventListener('click', () => { /* placeholder for mobile nav close */ }));
+
+    // Background slideshow with cross-fade, random pan direction, zoom, and 30s timing
+    const images = [
+      "https://stockcake.com/i/neon-coding-station_2794414_1573165",
+      "https://www.vecteezy.com/vector-art/10841500-abstract-green-neon-light-color-background",
+      "https://www.vecteezy.com/vector-art/2202110-futuristic-technology-background",
+      "https://www.hdwallpapers.in/neon_cityscape_4k-wallpapers.html"
+    ];
+
+    const animations = ["zoomPanLeft","zoomPanRight","zoomPanUp","zoomPanDown"];
+    let current = 0;
+
+    const bg1 = document.createElement('div');
+    const bg2 = document.createElement('div');
+    bg1.className = 'bg-slide';
+    bg2.className = 'bg-slide next';
+    document.body.appendChild(bg1);
+    document.body.appendChild(bg2);
+
+    // Helper to apply animation string
+    function applyAnim(el, animName){
+      el.style.animation = animName + ' 30s linear infinite';
+      el.style.transformOrigin = 'center center';
+    }
+
+    // Initialize first background
+    bg1.style.backgroundImage = `url(${images[current]})`;
+    applyAnim(bg1, animations[Math.floor(Math.random()*animations.length)]);
+    bg1.style.opacity = 1;
+
+    function changeBackground(){
+      const nextIndex = (current + 1) % images.length;
+      bg2.style.backgroundImage = `url(${images[nextIndex]})`;
+      const randomAnim = animations[Math.floor(Math.random()*animations.length)];
+      applyAnim(bg2, randomAnim);
+
+      // Bring next to front and fade in
+      bg2.style.opacity = 1;
+
+      // After transition, swap
+      setTimeout(() => {
+        bg1.style.backgroundImage = bg2.style.backgroundImage;
+        bg1.style.animation = bg2.style.animation;
+        bg2.style.opacity = 0;
+        current = nextIndex;
+      }, 2000); // matches CSS transition duration
+    }
+
+    // Start interval
+    setInterval(changeBackground, 30000);
+
+    // Ensure initial paint (preload first image)
+    const imgPre = new Image();
+    imgPre.src = images[0];
+
+    // Optional: pause animations when tab is hidden to save CPU
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        bg1.style.animationPlayState = 'paused';
+        bg2.style.animationPlayState = 'paused';
+      } else {
+        bg1.style.animationPlayState = 'running';
+        bg2.style.animationPlayState = 'running';
+      }
+    });
+  </script>
+</body>
+      </html>
 /* PROJECT CARDS */
 .project-container{
   display:flex;
